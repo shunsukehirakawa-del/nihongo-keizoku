@@ -27,7 +27,7 @@
       "工夫（くふう）: Ingenuity / Invento"
     ]
   },
-  { "id": "washlet",   "access": "free", "title": "ウォッシュレット", "plainTitle": "ウォッシュレット", "img": "" },
+  "R-010_washlet",
   { "id": "sento",     "access": "free", "title": "<ruby>銭湯<rt>せんとう</rt></ruby><ruby>文化<rt>ぶんか</rt></ruby>", "plainTitle": "銭湯文化", "img": "" },
   { "id": "citypop",   "access": "free", "title": "シティポップ", "plainTitle": "シティポップ", "img": "" },
   { "id": "ukiyoe",    "access": "free", "title": "<ruby>浮世絵<rt>うきよえ</rt></ruby>", "plainTitle": "浮世絵", "img": "" },

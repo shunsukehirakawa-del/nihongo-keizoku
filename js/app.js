@@ -32,13 +32,36 @@ window.addEventListener('keizoku:start', () => {
     setTimeout(() => contentView.classList.add('is-shown'), 50);
 });
 
-/* ---------- 記事データの読み込み ---------- */
+/* ---------- 記事データの読み込み ----------
+   data/articles.json の中身は、次のどちらも書ける：
+     ・記事そのもの（{ "id": ... }）
+     ・記事ファイルの名前（"R-010_washlet"）
+       → data/articles/R-010_washlet.json を読み込む
+   1つの記事ファイルが壊れていても、他の記事は表示される。
+------------------------------------------------------- */
+async function fetchJson(path) {
+    const res = await fetch(path, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+}
+
 async function loadArticles() {
     try {
-        const res = await fetch('data/articles.json');
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        articles = data.map(normalizeArticle);
+        const list = await fetchJson('data/articles.json');
+
+        const loaded = await Promise.all(list.map(async item => {
+            if (typeof item !== 'string') return item;
+
+            const path = `data/articles/${item}.json`;
+            try {
+                return await fetchJson(path);
+            } catch (err) {
+                console.error(`記事ファイルを読み込めません: ${path}`, err);
+                return null;
+            }
+        }));
+
+        articles = loaded.flat().filter(Boolean).map(normalizeArticle);
         render();
     } catch (err) {
         console.error('articles.json の読み込みに失敗:', err);
@@ -47,19 +70,31 @@ async function loadArticles() {
     }
 }
 
+// ふりがなタグを取り除いた文字を作る
+function stripRuby(html) {
+    return String(html)
+        .replace(/<rt>.*?<\/rt>/g, '')
+        .replace(/<br\s*\/?>/gi, '')
+        .replace(/<[^>]+>/g, '');
+}
+
 function normalizeArticle(a) {
     const isPremium = a.access === 'premium';
+    const title = a.title || '';
+    const content = a.content || (isPremium
+        ? 'This is exclusive content for members.<br>Este es contenido exclusivo para miembros.'
+        : '<ruby>準備中<rt>じゅんびちゅう</rt></ruby>です。');
+
     return {
         id: a.id,
         access: a.access || 'free',
-        title: a.title || '',
-        plainTitle: a.plainTitle || '',
-        img: a.img || '',
+        title: title,
+        plainTitle: a.plainTitle || stripRuby(title),
+        // "img" が書かれていなければ、assets/images/{id}.jpg を探す
+        img: ('img' in a) ? a.img : `assets/images/${a.id}.jpg`,
         audioUrl: a.audioUrl || '',
-        content: a.content || (isPremium
-            ? 'This is exclusive content for members.<br>Este es contenido exclusivo para miembros.'
-            : '<ruby>準備中<rt>じゅんびちゅう</rt></ruby>です。'),
-        plain: a.plain || (isPremium ? '会員限定の特別なコンテンツです。' : '準備中です。'),
+        content: content,
+        plain: a.plain || (a.content ? stripRuby(a.content) : (isPremium ? '会員限定の特別なコンテンツです。' : '準備中です。')),
         translation: a.translation || (isPremium ? 'Members Only' : 'Coming soon.'),
         vocab: a.vocab || []
     };

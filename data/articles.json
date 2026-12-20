@@ -37,7 +37,7 @@
   {"id": "hassha", "access": "premium", "title": "<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>発車<rt>はっしゃ</rt></ruby>メロディ", "plainTitle": "電車の発車メロディ", "img": ""},
   {"id": "100yen", "access": "premium", "title": "100<ruby>円<rt>えん</rt></ruby>ショップ", "plainTitle": "100円ショップ", "img": ""},
   {"id": "school", "access": "premium", "title": "<ruby>日本<rt>にほん</rt></ruby>の<ruby>学校<rt>がっこう</rt></ruby><ruby>制度<rt>せいど</rt></ruby>", "plainTitle": "日本の学校制度", "img": ""},
-  {"id": "gacha", "access": "premium", "title": "ガチャガチャ", "plainTitle": "ガチャガチャ", "img": ""},
+  "R-016_capsule-toy",
   {"id": "concafe", "access": "premium", "title": "コンセプトカフェ", "plainTitle": "コンセプトカフェ", "img": ""},
   {"id": "karaoke", "access": "premium", "title": "カラオケ", "plainTitle": "カラオケ", "img": ""},
   {"id": "pachinko", "access": "premium", "title": "パチンコ", "plainTitle": "パチンコ", "img": ""},

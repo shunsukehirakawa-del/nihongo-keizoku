@@ -28,7 +28,7 @@
     ]
   },
   "R-010_washlet",
-  {"id": "sento", "access": "free", "title": "<ruby>銭湯<rt>せんとう</rt></ruby><ruby>文化<rt>ぶんか</rt></ruby>", "plainTitle": "銭湯文化", "img": ""},
+  "R-029_sento",
   "R-041_citypop",
   {"id": "ukiyoe", "access": "free", "title": "<ruby>浮世絵<rt>うきよえ</rt></ruby>", "plainTitle": "浮世絵", "img": ""},
   {"id": "sushi", "access": "free", "title": "お<ruby>寿司<rt>すし</rt></ruby>", "plainTitle": "お寿司", "img": ""},

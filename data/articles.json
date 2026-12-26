@@ -30,7 +30,7 @@
   "R-010_washlet",
   "R-029_sento",
   "R-041_citypop",
-  {"id": "ukiyoe", "access": "free", "title": "<ruby>浮世絵<rt>うきよえ</rt></ruby>", "plainTitle": "浮世絵", "img": ""},
+  "R-043_ukiyoe",
   {"id": "sushi", "access": "free", "title": "お<ruby>寿司<rt>すし</rt></ruby>", "plainTitle": "お寿司", "img": ""},
   {"id": "ekiben", "access": "premium", "title": "<ruby>駅弁<rt>えきべん</rt></ruby>", "plainTitle": "駅弁", "img": ""},
   {"id": "izakaya", "access": "premium", "title": "<ruby>居酒屋<rt>いざかや</rt></ruby><ruby>文化<rt>ぶんか</rt></ruby><ruby>全般<rt>ぜんぱん</rt></ruby>", "plainTitle": "居酒屋文化全般", "img": ""},
